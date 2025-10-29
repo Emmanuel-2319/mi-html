@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball Z - Lista de Misiones Z (Super Mejorado)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================================================= */
+        /* 1. VARIABLES Y COLORES (DRAGON BALL Z) */
+        /* ================================================= */
+        :root {
+            --color-fondo-principal: #000000;
+            --color-acento-naranja: #FF7F00;
+            --color-acento-azul: #008CBA;
+            --color-acento-rojo: #E63946;
+            --color-texto-claro: #FFFFFF;
+            --color-ssj-yellow: #FFD700;        /* Dorado Super Saiyan */
+            --color-ki-green: #4CAF50;          /* Verde (Éxito) */
+            --sombra-ki-rojo: 0 0 20px rgba(230, 57, 70, 0.9), 0 0 5px rgba(230, 57, 70, 0.5); 
+            --sombra-ssj: 0 0 30px rgba(255, 215, 0, 0.8); 
+        }
+
+        /* Estilos Generales y Fondo */
+        body {
+            font-family: 'Bangers', cursive, sans-serif;
+            background-color: var(--color-fondo-principal);
+            color: var(--color-texto-claro);
+            margin: 0;
+            padding: 20px 10px;
+            text-align: center;
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://picsum.photos/1920/1080?grayscale');
+            background-size: cover;
+            background-attachment: fixed; 
+        }
+
+        /* Título Principal - Efecto de Rayo Ki */
+        h1 {
+            color: var(--color-acento-naranja); 
+            font-size: 3.5em; 
+            text-shadow: 3px 3px 0 var(--color-acento-rojo), 6px 6px 0 var(--color-acento-azul);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            letter-spacing: 5px;
+        }
+
+        /* Contenedor principal */
+        .contenedor-misiones {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 20px; 
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ================================================= */
+        /* 2. ESTILO DE LA TARJETA Y ANIMACIÓN KI */
+        /* ================================================= */
+
+        .mision-card {
+            background-color: rgba(0, 0, 0, 0.9);
+            border-radius: 10px;
+            border: 3px solid var(--color-acento-azul);
+            box-shadow: 0 0 10px rgba(0, 140, 186, 0.6);
+            padding: 25px;
+            width: 100%;
+            max-width: 380px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            position: relative; 
+        }
+
+        .mision-card:hover:not(.mision-completa) {
+            transform: scale(1.05);
+            box-shadow: var(--sombra-ssj);
+            border-color: var(--color-ssj-yellow);
+        }
+
+        .mision-card h2 {
+            color: var(--color-acento-naranja);
+            font-size: 2.2em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            border-bottom: 3px solid var(--color-ssj-yellow); 
+        }
+
+        /* === Tarea Completada / Botones === */
+        .tarea-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 12px 0; 
+            margin-bottom: 8px;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+            font-size: 1.2em;
+            color: var(--color-texto-claro);
+            transition: box-shadow 0.5s;
+        }
+        
+        .tarea-completa .tarea-info span {
+            text-decoration: line-through;
+            color: rgba(144, 238, 144, 0.8);
+        }
+        
+        .tarea-completa .btn-confirmar {
+            background-color: var(--color-ki-green);
+            color: white;
+            cursor: default;
+        }
+        
+        /* === EFECTO DE EXPLOSIÓN DE KI === */
+        @keyframes ki-burst-dbz {
+            0% { transform: scale(1); box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px var(--color-ssj-yellow), 0 0 20px var(--color-acento-rojo); }
+            100% { transform: scale(1); box-shadow: none; }
+        }
+
+        .ki-explosion {
+            animation: ki-burst-dbz 0.5s ease-out;
+        }
+        /* ================================================= */
+
+        /* Footer y Media Queries (Están bien) */
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: var(--color-acento-rojo);
+            border-top: 4px solid var(--color-acento-rojo);
+            font-size: 1.4em;
+            text-shadow: var(--sombra-ki-rojo);
+        }
+
+        @media (min-width: 768px) {
+            h1 { font-size: 5em; }
+            .mision-card { width: calc(50% - 20px); }
+        }
+        
+        @media (min-width: 1200px) {
+            .mision-card { width: calc(33.333% - 20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1><i class="fas fa-meteor"></i> ¡LISTA DE MISIONES Z!</h1>
+
+    <div class="contenedor-misiones">
+        
+        <div class="mision-card mision-completa" id="mision-anterior">
+            <h2><i class="fas fa-history"></i> Misión Anterior: Mazmorra Colegial</h2>
+            
+            <div class="tarea-item tarea-completa" id="tarea-0">
+                <div class="tarea-info">
+                    <span><span class="tiempo">06:00 a 13:00:</span> **Asistencia al colegio.**</span>
+                </div>
+                <button class="btn-confirmar" disabled>YA RECIBISTE LA RECOMPENSA ✅</button>
+            </div>
+        </div>
+
+        <div class="mision-card" id="mision-mana">
+            <h2><i class="fas fa-concierge-bell"></i> Misión de Reposición de Maná</h2>
+            
+            <div class="tarea-item" id="tarea-1">
+                <div class="tarea-info">
+                    <span><span class="tiempo">13:00 - 14:00:</span> **Almorzar y descansar.** <i class="fas fa-pizza-slice"></i></span>
+                </div>
+                <button class="btn-confirmar" onclick="confirmarTarea('tarea-1')">¡Confirmar Maná!</button>
+            </div>
+
+            <div class="tarea-item" id="tarea-2">
+                <div class="tarea-info">
+                    <span><span class="tiempo">14:00 - 15:00:</span> **Meditar/Leer.** <i class="fas fa-brain"></i></span>
+                </div>
+                <button class="btn-confirmar" onclick="confirmarTarea('tarea-2')">¡Confirmar Maná!</button>
+            </div>
+        </div>
+
+        <div class="mision-card" id="mision-crecimiento">
+            <h2><i class="fas fa-book-open"></i> Misión de Crecimiento (Obligatoria)</h2>
+            
+            <div class="tarea-item" id="tarea-3">
+                <div class="tarea-info">
+                    <span><span class="tiempo">15:00 - 16:00:</span> **Tareas/Curso.** <i class="fas fa-marker"></i></span>
+                </div>
+                <button class="btn-confirmar" onclick="confirmarTarea('tarea-3')">Comenzar Entrenamiento</button>
+            </div>
+
+            <div class="tarea-item" id="tarea-4">
+                <div class="tarea-info">
+                    <span><span class="tiempo">16:00 - 16:30:</span> **Flauta.** <i class="fas fa-music"></i></span>
+                </div>
+                <button class="btn-confirmar" onclick="confirmarTarea('tarea-4')">Comenzar Entrenamiento</button>
+            </div>
+        </div>
+        
+        <div class="mision-card" id="mision-habilidad" style="border-color: var(--color-acento-rojo); box-shadow: var(--sombra-ki-rojo);">
+            <h2><i class="fas fa-bolt"></i> HABILIDAD ESPECIAL: Libera Potencial</h2>
+            
+            <div class="tarea-item" id="tarea-5">
+                <div class="tarea-info">
+                    <span>**TAREA: Movimiento y Organización**</span>
+                    <span><span class="tiempo">17:00 - 19:00:</span> **Voleibol/ Hobbies/ Organizar/ Nueva Lista/Proyecto / Flauta.**</span>
+                </div>
+                <button class="btn-confirmar" onclick="confirmarTarea('tarea-5')">¡GANAR EXPERIENCIA!</button>
+            </div>
+
+            <div class="tarea-item" id="tarea-6">
+                <div class="tarea-info">
+                    <span>**TAREA: Expansión de Conocimiento**</span>
+                    <span><span class="tiempo">19:00 - 20:00:</span> **Cosas Nuevas/ Economía.**</span>
+                </div>
+                <button class="btn-confirmar" onclick="confirmarTarea('tarea-6')">¡GANAR EXPERIENCIA!</button>
+            </div>
+        </div>
+
+        <div class="mision-card" id="mision-sueno">
+            <h2><i class="fas fa-bed"></i> Misión de Retirada y Sueño</h2>
+            
+            <div class="tarea-item" id="tarea-7">
+                <div class="tarea-info">
+                    <span><span class="tiempo">20:00 - ...:</span> **Cena, tiempo familiar, y rutina de sueño.**</span>
+                    <p>*(Recuperación necesaria para el siguiente nivel.)*</p>
+                </div>
+                <button class="btn-confirmar" onclick="confirmarTarea('tarea-7')">Establecer Alarma</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        [ALERTA SHENLONG]: "Cuando termines todas las misiones, aparecerá tu recompensa. ¡Demuestra tu poder!"
+    </footer>
+    
+    <script>
+        // Función de JavaScript para confirmar cada tarea individual
+        function confirmarTarea(taskId) {
+            const tareaItem = document.getElementById(taskId);
+            const boton = tareaItem.querySelector('.btn-confirmar');
+            
+            if (!tareaItem.classList.contains('tarea-completa')) {
+                // 1. Marcar como completada
+                tareaItem.classList.add('tarea-completa');
+                boton.textContent = '¡Misión Completada! ✅';
+                boton.disabled = true;
+
+                // 2. Aplicar efecto Ki (Explosión)
+                tareaItem.classList.add('ki-explosion');
+                setTimeout(() => {
+                    tareaItem.classList.remove('ki-explosion');
+                }, 500); // 500ms es la duración de la animación
+                
+                // 3. Mostrar alerta
+                alert('¡Misión ' + taskId.toUpperCase() + ' Completada! ¡Tu Nivel de Poder ha subido!');
+            }
+        }
+    </script>
+</body>
+</html>
+primer archivo de misiones diarias dragon ball
